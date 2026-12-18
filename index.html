@@ -16,27 +16,24 @@
     background: radial-gradient(circle at 20% 20%, #1e1b4b, #090d16 70%);
   }
 
-  /* ================= TELA DE BOOT ================= */
+  /* TELA DE BOOT */
   #boot-screen {
     position: fixed; inset: 0; background: #03050a; z-index: 99999;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     transition: opacity 0.7s ease, visibility 0.7s ease;
   }
   #boot-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
   #boot-post {
     position: absolute; top: 28px; left: 32px;
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: 13px; color: #64748b; line-height: 1.6;
+    white-space: pre-line;
   }
-  #boot-post span.ok { color: #10b981; }
-
   #boot-splash {
     display: flex; flex-direction: column; align-items: center; gap: 14px;
     opacity: 0; transition: opacity 0.5s ease;
   }
   #boot-splash.show { opacity: 1; }
-
   .boot-emblem {
     width: 78px; height: 78px; border-radius: 50%;
     border: 2px solid var(--accent);
@@ -44,29 +41,14 @@
     display: grid; place-items: center; font-size: 26px; font-weight: 800; color: var(--accent);
     animation: pulseBoot 2s infinite ease-in-out;
   }
-  @keyframes pulseBoot {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-  .boot-title {
-    font-size: 24px; font-weight: 700; letter-spacing: 4px; color: #f8fafc;
-  }
-  .boot-subtitle {
-    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--accent); margin-top: -8px; margin-bottom: 6px;
-  }
-  .boot-bar-wrap {
-    width: 240px; height: 4px; background: rgba(255,255,255,0.1);
-    border-radius: 99px; overflow: hidden;
-  }
-  .boot-bar-fill {
-    width: 0%; height: 100%;
-    background: linear-gradient(90deg, #38bdf8, #818cf8);
-    transition: width 0.3s ease;
-  }
+  @keyframes pulseBoot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .boot-title { font-size: 24px; font-weight: 700; letter-spacing: 4px; color: #f8fafc; }
+  .boot-subtitle { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-top: -8px; margin-bottom: 6px; }
+  .boot-bar-wrap { width: 240px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .boot-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.3s ease; }
   .boot-status { font-size: 12px; color: #94a3b8; letter-spacing: 1px; }
 
-  /* ================= ÁREA DE TRABALHO ================= */
+  /* ÁREA DE TRABALHO */
   #desktop {
     position: relative; width: 100%; height: calc(100vh - 46px);
     padding: 18px; display: flex; flex-direction: column; gap: 16px;
@@ -79,7 +61,7 @@
   .desk-icon:hover { background: rgba(255, 255, 255, 0.1); }
   .desk-icon .glyph { font-size: 30px; margin-bottom: 4px; }
 
-  /* Janelas */
+  /* JANELAS */
   .window {
     position: absolute; width: 380px; height: 280px;
     background: var(--glass); backdrop-filter: blur(14px);
@@ -87,11 +69,7 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     display: none; flex-direction: column; overflow: hidden;
   }
-  .window.maximized {
-    top: 0 !important; left: 0 !important;
-    width: 100% !important; height: 100% !important;
-    border-radius: 0;
-  }
+  .window.maximized { top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
   .titlebar {
     height: 36px; padding: 0 12px; background: rgba(255, 255, 255, 0.05);
     border-bottom: 1px solid var(--border);
@@ -106,38 +84,21 @@
   }
   .win-btn:hover { background: rgba(255, 255, 255, 0.2); }
   .win-btn.close:hover { background: #ef4444; color: white; }
+  .win-content { flex: 1; padding: 12px; overflow: auto; user-select: text; display: flex; flex-direction: column; }
 
-  .win-content {
-    flex: 1; padding: 12px; overflow: auto; user-select: text;
-    display: flex; flex-direction: column;
-  }
-
-  /* App: TAM AI */
-  .chat-box {
-    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-    margin-bottom: 10px; font-size: 13px;
-  }
+  /* TAM AI */
+  .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; font-size: 13px; }
   .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; line-height: 1.4; }
   .msg.ai { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); align-self: flex-start; }
   .msg.user { background: rgba(255, 255, 255, 0.1); align-self: flex-end; }
   .ai-form { display: flex; gap: 6px; }
-  .ai-form input {
-    flex: 1; background: rgba(0,0,0,0.35); border: 1px solid var(--border);
-    border-radius: 8px; padding: 8px 10px; color: white; outline: none;
-  }
-  .ai-form button {
-    background: var(--accent); color: #090d16; border: none; border-radius: 8px;
-    padding: 0 14px; font-weight: 700; cursor: pointer;
-  }
+  .ai-form input { flex: 1; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: white; outline: none; }
+  .ai-form button { background: var(--accent); color: #090d16; border: none; border-radius: 8px; padding: 0 14px; font-weight: 700; cursor: pointer; }
 
-  /* App: Bloco de Notas */
-  textarea.notepad {
-    flex: 1; width: 100%; background: rgba(0,0,0,0.3); color: #f8fafc;
-    border: 1px solid var(--border); border-radius: 8px; padding: 10px;
-    resize: none; outline: none; font-size: 13px;
-  }
+  /* NOTAS */
+  textarea.notepad { flex: 1; width: 100%; background: rgba(0,0,0,0.3); color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; resize: none; outline: none; font-size: 13px; }
 
-  /* Barra de Tarefas */
+  /* BARRA DE TAREFAS */
   #taskbar {
     position: fixed; bottom: 0; left: 0; right: 0; height: 46px;
     background: rgba(9, 13, 22, 0.88); backdrop-filter: blur(12px);
@@ -145,23 +106,15 @@
     display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 9999;
   }
   .task-left { display: flex; align-items: center; gap: 8px; }
-  .ai-launcher {
-    background: linear-gradient(135deg, #38bdf8, #818cf8); color: #060913;
-    border: none; border-radius: 8px; padding: 6px 14px; font-weight: 800;
-    cursor: pointer; font-size: 13px;
-  }
+  .ai-launcher { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #060913; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 800; cursor: pointer; font-size: 13px; }
   .task-items { display: flex; gap: 6px; }
-  .task-tab {
-    background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
-    color: var(--text); padding: 5px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
-  }
+  .task-tab { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: var(--text); padding: 5px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
   .task-tab.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
   #clock { font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 
-  <!-- TELA DE BOOT SILENCIOSA -->
   <div id="boot-screen">
     <div id="boot-post"></div>
     <div id="boot-splash">
@@ -173,7 +126,6 @@
     </div>
   </div>
 
-  <!-- ÁREA DE TRABALHO -->
   <div id="desktop">
     <div class="desk-icon" ondblclick="openWin('win-ai')">
       <div class="glyph">✦</div>
@@ -188,7 +140,6 @@
       <div>Calculadora</div>
     </div>
 
-    <!-- Janela: TAM AI -->
     <div class="window" id="win-ai" style="top: 40px; left: 120px; width: 420px; height: 320px;" onmousedown="focusWin('win-ai')">
       <div class="titlebar" onmousedown="dragWin(event, 'win-ai')">
         <div class="win-title">✦ TAM AI</div>
@@ -209,7 +160,6 @@
       </div>
     </div>
 
-    <!-- Janela: Anotações -->
     <div class="window" id="win-notes" style="top: 80px; left: 260px;" onmousedown="focusWin('win-notes')">
       <div class="titlebar" onmousedown="dragWin(event, 'win-notes')">
         <div class="win-title">📝 Anotações</div>
@@ -224,7 +174,6 @@
       </div>
     </div>
 
-    <!-- Janela: Calculadora -->
     <div class="window" id="win-calc" style="top: 110px; left: 400px; width: 260px; height: 220px;" onmousedown="focusWin('win-calc')">
       <div class="titlebar" onmousedown="dragWin(event, 'win-calc')">
         <div class="win-title">🧮 Calculadora</div>
@@ -236,3 +185,16 @@
       </div>
       <div class="win-content" style="justify-content: center; gap: 10px;">
         <input type="text" id="calc-in" placeholder="Ex: (125 * 4) / 2" style="padding:8px; border-radius:6px; border:1px solid var(--border); background:rgba(0,0,0,0.4); color:white;">
+        <button onclick="runCalc()" style="padding:8px; border-radius:6px; border:none; background:var(--accent); font-weight:bold; cursor:pointer;">Calcular</button>
+        <div id="calc-res" style="text-align:center; font-size:18px; font-weight:bold; color:var(--accent);">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="taskbar">
+    <div class="task-left">
+      <button class="ai-launcher" onclick="openWin('win-ai')">TAM AI</button>
+      <div class="task-items" id="task-items"></div>
+    </div>
+  </body>
+</html>
