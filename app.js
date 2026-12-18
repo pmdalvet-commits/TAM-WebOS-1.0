@@ -1,6 +1,3 @@
-### 2. Salve na mesma pasta como `app.js`
-
-```javascript
 let topZ = 10;
 
 const titles = {
