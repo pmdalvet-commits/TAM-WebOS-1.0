@@ -1,202 +1,218 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>TAMWebOS 1.0 — The AI-Made WebOS</title>
-<style>
-  :root {
-    --accent: #38bdf8;
-    --glass: rgba(15, 23, 42, 0.82);
-    --border: rgba(255, 255, 255, 0.14);
-    --text: #f1f5f9;
-  }
-  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
-  body {
-    margin: 0; height: 100vh; overflow: hidden; color: var(--text);
-    background: radial-gradient(circle at 20% 20%, #1e1b4b, #090d16 70%);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAMWebOS 1.0 (26H2a) — The AI-Made WebOS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      width: 100vw; height: 100vh; overflow: hidden; color: #f8fafc;
+      background: radial-gradient(circle at 20% 20%, #1e1b4b, #090d16 70%);
+      transition: background 0.5s ease;
+    }
 
-  /* TELA DE BOOT */
-  #boot-screen {
-    position: fixed; inset: 0; background: #03050a; z-index: 99999;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    transition: opacity 0.7s ease, visibility 0.7s ease;
-  }
-  #boot-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  #boot-post {
-    position: absolute; top: 28px; left: 32px;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 13px; color: #64748b; line-height: 1.6;
-    white-space: pre-line;
-  }
-  #boot-splash {
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
-    opacity: 0; transition: opacity 0.5s ease;
-  }
-  #boot-splash.show { opacity: 1; }
-  .boot-emblem {
-    width: 78px; height: 78px; border-radius: 50%;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.25);
-    display: grid; place-items: center; font-size: 26px; font-weight: 800; color: var(--accent);
-    animation: pulseBoot 2s infinite ease-in-out;
-  }
-  @keyframes pulseBoot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-  .boot-title { font-size: 24px; font-weight: 700; letter-spacing: 4px; color: #f8fafc; }
-  .boot-subtitle { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-top: -8px; margin-bottom: 6px; }
-  .boot-bar-wrap { width: 240px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
-  .boot-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #818cf8); transition: width 0.3s ease; }
-  .boot-status { font-size: 12px; color: #94a3b8; letter-spacing: 1px; }
+    /* Boot POST + Splash */
+    #boot-screen {
+      position: fixed; inset: 0; background: #030712; z-index: 9999;
+      display: flex; flex-direction: column; justify-content: center; padding: 40px;
+      transition: opacity 0.5s;
+    }
+    #boot-screen.hidden { opacity: 0; pointer-events: none; }
+    #boot-post { font-family: monospace; color: #4ade80; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+    #boot-splash { display: none; flex-direction: column; align-items: center; text-align: center; }
+    #boot-splash.show { display: flex; }
+    .logo-circle {
+      width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #818cf8);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #030712;
+      margin-bottom: 16px; box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+    }
+    .progress-wrap { width: 260px; height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 18px 0 10px; }
+    #boot-bar { width: 0%; height: 100%; background: #38bdf8; transition: width 0.4s; }
+    #boot-status { font-size: 13px; color: #94a3b8; }
 
-  /* ÁREA DE TRABALHO */
-  #desktop {
-    position: relative; width: 100%; height: calc(100vh - 46px);
-    padding: 18px; display: flex; flex-direction: column; gap: 16px;
-    align-content: flex-start; flex-wrap: wrap;
-  }
-  .desk-icon {
-    width: 82px; padding: 8px 4px; border-radius: 10px; text-align: center;
-    cursor: pointer; transition: background 0.2s; font-size: 12px;
-  }
-  .desk-icon:hover { background: rgba(255, 255, 255, 0.1); }
-  .desk-icon .glyph { font-size: 30px; margin-bottom: 4px; }
+    /* Desktop Icons */
+    #desktop { padding: 20px; display: flex; flex-direction: column; gap: 18px; width: fit-content; }
+    .desk-icon {
+      width: 84px; text-align: center; cursor: pointer; padding: 10px 6px; border-radius: 10px;
+      transition: background 0.15s; user-select: none;
+    }
+    .desk-icon:hover { background: rgba(255, 255, 255, 0.1); }
+    .desk-icon .ico { font-size: 30px; margin-bottom: 6px; }
+    .desk-icon span { font-size: 12px; display: block; text-shadow: 0 1px 4px #000; }
 
-  /* JANELAS */
-  .window {
-    position: absolute; width: 380px; height: 280px;
-    background: var(--glass); backdrop-filter: blur(14px);
-    border: 1px solid var(--border); border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    display: none; flex-direction: column; overflow: hidden;
-  }
-  .window.maximized { top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
-  .titlebar {
-    height: 36px; padding: 0 12px; background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; cursor: move;
-  }
-  .win-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .win-controls { display: flex; gap: 6px; }
-  .win-btn {
-    width: 24px; height: 24px; border: none; border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08); color: var(--text);
-    cursor: pointer; font-size: 12px; display: grid; place-items: center;
-  }
-  .win-btn:hover { background: rgba(255, 255, 255, 0.2); }
-  .win-btn.close:hover { background: #ef4444; color: white; }
-  .win-content { flex: 1; padding: 12px; overflow: auto; user-select: text; display: flex; flex-direction: column; }
+    /* Windows */
+    .window {
+      position: absolute; top: 80px; left: 160px; width: 420px; height: 320px;
+      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); display: none; flex-direction: column; overflow: hidden;
+    }
+    .window.maximized { top: 0 !important; left: 0 !important; width: 100vw !important; height: calc(100vh - 46px) !important; border-radius: 0; }
+    .win-header {
+      height: 36px; background: rgba(30, 41, 59, 0.9); padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; cursor: grab;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2); font-size: 13px; font-weight: 600; user-select: none;
+    }
+    .win-controls { display: flex; gap: 6px; }
+    .win-controls button {
+      background: transparent; border: none; color: #cbd5e1; width: 24px; height: 24px;
+      border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+    .win-controls button:hover { background: rgba(255, 255, 255, 0.15); }
+    .win-body { flex: 1; padding: 14px; display: flex; flex-direction: column; overflow-y: auto; }
 
-  /* TAM AI */
-  .chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; font-size: 13px; }
-  .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; line-height: 1.4; }
-  .msg.ai { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); align-self: flex-start; }
-  .msg.user { background: rgba(255, 255, 255, 0.1); align-self: flex-end; }
-  .ai-form { display: flex; gap: 6px; }
-  .ai-form input { flex: 1; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: white; outline: none; }
-  .ai-form button { background: var(--accent); color: #090d16; border: none; border-radius: 8px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+    /* TAM AI Chat */
+    #chat-box { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+    .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; line-height: 1.4; }
+    .msg.ai { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); align-self: flex-start; }
+    .msg.user { background: #38bdf8; color: #0f172a; font-weight: 500; align-self: flex-end; }
+    .chat-form { display: flex; gap: 6px; }
+    .chat-form input {
+      flex: 1; background: #020617; border: 1px solid #334155; color: #fff;
+      padding: 8px 10px; border-radius: 8px; outline: none; font-size: 13px;
+    }
+    .chat-form button, .calc-btn {
+      background: #38bdf8; color: #0f172a; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
 
-  /* NOTAS */
-  textarea.notepad { flex: 1; width: 100%; background: rgba(0,0,0,0.3); color: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 10px; resize: none; outline: none; font-size: 13px; }
+    /* Notes & Calc */
+    #notes-text {
+      flex: 1; background: #020617; color: #f1f5f9; border: 1px solid #334155;
+      border-radius: 8px; padding: 10px; resize: none; outline: none; font-size: 13px;
+    }
+    .calc-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .calc-row input { flex: 1; background: #020617; border: 1px solid #334155; color: #fff; padding: 8px; border-radius: 8px; outline: none; }
+    #calc-res { font-size: 26px; font-weight: 700; color: #38bdf8; text-align: center; padding: 20px; background: #020617; border-radius: 8px; }
 
-  /* BARRA DE TAREFAS */
-  #taskbar {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 46px;
-    background: rgba(9, 13, 22, 0.88); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 9999;
-  }
-  .task-left { display: flex; align-items: center; gap: 8px; }
-  .ai-launcher { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #060913; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 800; cursor: pointer; font-size: 13px; }
-  .task-items { display: flex; gap: 6px; }
-  .task-tab { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); color: var(--text); padding: 5px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-  .task-tab.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.15); }
-  #clock { font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
-</style>
+    /* Taskbar */
+    #taskbar {
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 46px;
+      background: rgba(15, 23, 42, 0.95); border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px; z-index: 5000;
+    }
+    .task-left { display: flex; align-items: center; gap: 8px; }
+    .brand-pill { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    #task-items { display: flex; gap: 6px; }
+    .task-tab {
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    }
+    .task-tab.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.2); }
+    .task-right { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #cbd5e1; }
+    .reboot-mini { background: transparent; border: 1px solid #334155; color: #94a3b8; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 11px; }
+    .reboot-mini:hover { color: #fff; border-color: #38bdf8; }
+  </style>
 </head>
 <body>
 
+  <!-- Boot Screen -->
   <div id="boot-screen">
-    <div id="boot-post"></div>
+    <pre id="boot-post"></pre>
     <div id="boot-splash">
-      <div class="boot-emblem">TAM</div>
-      <div class="boot-title">TAMWebOS 1.0</div>
-      <div class="boot-subtitle">The AI-Made WebOS</div>
-      <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-bar"></div></div>
-      <div class="boot-status" id="boot-status">Inicializando ambiente...</div>
+      <div class="logo-circle">TAM</div>
+      <h2>TAMWebOS 1.0 <span style="font-size:14px;color:#38bdf8;">(26H2a)</span></h2>
+      <p style="font-size:13px;color:#94a3b8;margin-top:4px;">The AI-Made WebOS • AAH1</p>
+      <div class="progress-wrap"><div id="boot-bar"></div></div>
+      <div id="boot-status">Inicializando ambiente...</div>
     </div>
   </div>
 
+  <!-- Desktop -->
   <div id="desktop">
-    <div class="desk-icon" ondblclick="openWin('win-ai')">
-      <div class="glyph">✦</div>
-      <div>TAM AI</div>
-    </div>
-    <div class="desk-icon" ondblclick="openWin('win-notes')">
-      <div class="glyph">📝</div>
-      <div>Anotações</div>
-    </div>
-    <div class="desk-icon" ondblclick="openWin('win-calc')">
-      <div class="glyph">🧮</div>
-      <div>Calculadora</div>
-    </div>
+    <div class="desk-icon" onclick="openWin('win-ai')"><div class="ico">✦</div><span>TAM AI</span></div>
+    <div class="desk-icon" onclick="openWin('win-notes')"><div class="ico">📝</div><span>Anotações</span></div>
+    <div class="desk-icon" onclick="openWin('win-calc')"><div class="ico">🧮</div><span>Calculadora</span></div>
+    <div class="desk-icon" onclick="openWin('win-about')"><div class="ico">ℹ️</div><span>Sobre 26H2a</span></div>
+  </div>
 
-    <div class="window" id="win-ai" style="top: 40px; left: 120px; width: 420px; height: 320px;" onmousedown="focusWin('win-ai')">
-      <div class="titlebar" onmousedown="dragWin(event, 'win-ai')">
-        <div class="win-title">✦ TAM AI</div>
-        <div class="win-controls">
-          <button class="win-btn" onclick="minWin('win-ai')">—</button>
-          <button class="win-btn" onclick="maxWin('win-ai')">□</button>
-          <button class="win-btn close" onclick="closeWin('win-ai')">✕</button>
-        </div>
-      </div>
-      <div class="win-content">
-        <div class="chat-box" id="chat-box">
-          <div class="msg ai">Bem-vindo ao <b>TAMWebOS 1.0 — The AI-Made WebOS</b>. Peça para <b>abrir anotações</b>, <b>abrir calculadora</b>, <b>mudar fundo</b>, <b>fechar tudo</b> ou <b>reiniciar</b>.</div>
-        </div>
-        <form class="ai-form" onsubmit="askAI(event)">
-          <input type="text" id="ai-input" placeholder="Dê um comando ao TAMWebOS..." autocomplete="off">
-          <button type="submit">Enviar</button>
-        </form>
+  <!-- Window: TAM AI -->
+  <div class="window" id="win-ai" onmousedown="focusWin('win-ai')">
+    <div class="win-header" onmousedown="dragWin(event, 'win-ai')">
+      <span>✦ TAM AI (26H2a)</span>
+      <div class="win-controls">
+        <button onclick="minWin('win-ai')">—</button>
+        <button onclick="maxWin('win-ai')">□</button>
+        <button onclick="closeWin('win-ai')">✕</button>
       </div>
     </div>
-
-    <div class="window" id="win-notes" style="top: 80px; left: 260px;" onmousedown="focusWin('win-notes')">
-      <div class="titlebar" onmousedown="dragWin(event, 'win-notes')">
-        <div class="win-title">📝 Anotações</div>
-        <div class="win-controls">
-          <button class="win-btn" onclick="minWin('win-notes')">—</button>
-          <button class="win-btn" onclick="maxWin('win-notes')">□</button>
-          <button class="win-btn close" onclick="closeWin('win-notes')">✕</button>
-        </div>
+    <div class="win-body">
+      <div id="chat-box">
+        <div class="msg ai">Bem-vindo ao <b>TAMWebOS 1.0 (Versão 26H2a • AAH1)</b> — The AI-Made WebOS. Peça para <b>abrir anotações</b>, <b>abrir calculadora</b>, <b>sobre</b>, <b>mudar fundo</b>, <b>limpar chat</b>, <b>fechar tudo</b> ou <b>reiniciar</b>.</div>
       </div>
-      <div class="win-content">
-        <textarea class="notepad" id="notes-text" placeholder="Escreva aqui (salvo automaticamente)..."></textarea>
-      </div>
-    </div>
-
-    <div class="window" id="win-calc" style="top: 110px; left: 400px; width: 260px; height: 220px;" onmousedown="focusWin('win-calc')">
-      <div class="titlebar" onmousedown="dragWin(event, 'win-calc')">
-        <div class="win-title">🧮 Calculadora</div>
-        <div class="win-controls">
-          <button class="win-btn" onclick="minWin('win-calc')">—</button>
-          <button class="win-btn" onclick="maxWin('win-calc')">□</button>
-          <button class="win-btn close" onclick="closeWin('win-calc')">✕</button>
-        </div>
-      </div>
-      <div class="win-content" style="justify-content: center; gap: 10px;">
-        <input type="text" id="calc-in" placeholder="Ex: (125 * 4) / 2" style="padding:8px; border-radius:6px; border:1px solid var(--border); background:rgba(0,0,0,0.4); color:white;">
-        <button onclick="runCalc()" style="padding:8px; border-radius:6px; border:none; background:var(--accent); font-weight:bold; cursor:pointer;">Calcular</button>
-        <div id="calc-res" style="text-align:center; font-size:18px; font-weight:bold; color:var(--accent);">—</div>
-      </div>
+      <form class="chat-form" onsubmit="askAI(event)">
+        <input type="text" id="ai-input" placeholder="Digite um comando para a TAM AI..." autocomplete="off" />
+        <button type="submit">Enviar</button>
+      </form>
     </div>
   </div>
 
+  <!-- Window: Anotações -->
+  <div class="window" id="win-notes" style="top:110px;left:220px;" onmousedown="focusWin('win-notes')">
+    <div class="win-header" onmousedown="dragWin(event, 'win-notes')">
+      <span>📝 Anotações</span>
+      <div class="win-controls">
+        <button onclick="minWin('win-notes')">—</button>
+        <button onclick="maxWin('win-notes')">□</button>
+        <button onclick="closeWin('win-notes')">✕</button>
+      </div>
+    </div>
+    <div class="win-body">
+      <textarea id="notes-text" placeholder="Suas anotações são salvas automaticamente..."></textarea>
+    </div>
+  </div>
+
+  <!-- Window: Calculadora -->
+  <div class="window" id="win-calc" style="top:140px;left:280px;width:340px;height:230px;" onmousedown="focusWin('win-calc')">
+    <div class="win-header" onmousedown="dragWin(event, 'win-calc')">
+      <span>🧮 Calculadora</span>
+      <div class="win-controls">
+        <button onclick="minWin('win-calc')">—</button>
+        <button onclick="maxWin('win-calc')">□</button>
+        <button onclick="closeWin('win-calc')">✕</button>
+      </div>
+    </div>
+    <div class="win-body">
+      <div class="calc-row">
+        <input type="text" id="calc-in" placeholder="Ex: (25 * 4) + 10" onkeydown="if(event.key==='Enter') runCalc()" />
+        <button class="calc-btn" onclick="runCalc()">Calcular</button>
+      </div>
+      <div id="calc-res">—</div>
+    </div>
+  </div>
+  <!-- Window: Sobre 26H2a -->
+  <div class="window" id="win-about" style="top:160px;left:320px;width:390px;height:270px;" onmousedown="focusWin('win-about')">
+    <div class="win-header" onmousedown="dragWin(event, 'win-about')">
+      <span>ℹ️ Sobre o TAMWebOS 1.0</span>
+      <div class="win-controls">
+        <button onclick="minWin('win-about')">—</button>
+        <button onclick="maxWin('win-about')">□</button>
+        <button onclick="closeWin('win-about')">✕</button>
+      </div>
+    </div>
+    <div class="win-body" style="gap:10px;font-size:13px;line-height:1.5;">
+      <h3 style="color:#38bdf8;">TAMWebOS 1.0</h3>
+      <p><b>Versão 26H2a</b> • AAH1</p>
+      <p style="color:#cbd5e1;">
+        • Atualização de manutenção do 2º semestre de 2026<br>
+        • Comandos expandidos na TAM AI (versão, sobre, limpar chat)<br>
+        • Suporte à tecla <b>Enter</b> na Calculadora<br>
+        • Salvamento automático em <code>tamwebos_notes</code>
+      </p>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
   <div id="taskbar">
     <div class="task-left">
-      <button class="ai-launcher" onclick="openWin('win-ai')">TAM AI</button>
-      <div class="task-items" id="task-items"></div>
+      <div class="brand-pill">TAMWebOS 1.0 • 26H2a (AAH1)</div>
+      <div id="task-items"></div>
     </div>
-    <div id="clock">00:00</div>
+    <div class="task-right">
+      <button class="reboot-mini" onclick="startBoot()">🔄 Reiniciar</button>
+      <span id="clock">00:00</span>
+    </div>
   </div>
 
   <script src="app.js"></script>
